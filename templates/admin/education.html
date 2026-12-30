@@ -1,0 +1,109 @@
+{% extends "admin/base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Pendidikan{% endblock %}
+{% block page_title %}Kelola Riwayat Pendidikan{% endblock %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom:20px;">
+  <p style="color:#6e5263; font-weight:600;">Tambahkan sekolah, universitas, atau pengalaman akademik lainnya.</p>
+  <button type="button" class="btn btn-primary" onclick="openEduModal()">+ Tambah Pendidikan</button>
+</div>
+
+<div class="msg-list">
+  {% for e in educations %}
+  <div class="card" style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+    <div class="stat-icon" style="width:62px; height:62px; border-radius:18px;">
+      {{ icon('graduation-cap', 32) }}
+    </div>
+    <div style="flex:1; min-width:220px;">
+      <h3 style="font-family:'Fredoka',sans-serif; font-size:1.12rem; color:#47303e;">{{ e.institution }}</h3>
+      <p style="font-size:0.9rem; color:#cf2473; font-weight:700;">{{ e.degree }}{% if e.degree %} &bull; {% endif %}{{ e.period }}</p>
+      {% if e.description %}
+      <p style="font-size:0.88rem; color:#6e5263; margin-top:4px;">{{ e.description }}</p>
+      {% endif %}
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button
+        type="button"
+        class="btn btn-soft btn-sm"
+        onclick='editEdu({{ {"id": e.id, "institution": e.institution, "degree": e.degree, "period": e.period, "description": e.description, "sort_order": e.sort_order} | tojson }})'
+      >Edit</button>
+      <form action="{{ url_for('admin_education_delete', edu_id=e.id) }}" method="POST" onsubmit="return confirm('Hapus riwayat pendidikan ini?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <div class="card empty-state">Belum ada data pendidikan.</div>
+  {% endfor %}
+</div>
+
+<div class="modal-backdrop" id="eduModal">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="modal-head">
+      <h3 id="eduModalTitle">Tambah Pendidikan</h3>
+      <button type="button" class="close-x" onclick="closeEduModal()">&times;</button>
+    </div>
+    <form method="POST" action="{{ url_for('admin_education_save') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <input type="hidden" name="id" id="eduId" />
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-group">
+          <label class="form-label" for="eduInst">Nama Institusi *</label>
+          <input class="form-control" id="eduInst" name="institution" required placeholder="Contoh: Universitas Awal Bros Pekanbaru, Riau" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eduDeg">Status / Jurusan</label>
+          <input class="form-control" id="eduDeg" name="degree" placeholder="Contoh: Mahasiswa Aktif" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eduPeriod">Periode *</label>
+          <input class="form-control" id="eduPeriod" name="period" required placeholder="Contoh: 2025 – Sekarang" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eduDesc">Catatan / Deskripsi</label>
+          <textarea class="form-control" id="eduDesc" name="description" placeholder="Kegiatan atau pencapaian singkat..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eduOrder">Urutan Tampil</label>
+          <input type="number" class="form-control" id="eduOrder" name="sort_order" value="0" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button type="button" class="btn btn-outline" onclick="closeEduModal()">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const eduModal = document.getElementById("eduModal");
+  function openEduModal() {
+    document.getElementById("eduModalTitle").textContent = "Tambah Pendidikan";
+    document.getElementById("eduId").value = "";
+    document.getElementById("eduInst").value = "";
+    document.getElementById("eduDeg").value = "";
+    document.getElementById("eduPeriod").value = "";
+    document.getElementById("eduDesc").value = "";
+    document.getElementById("eduOrder").value = "0";
+    eduModal.classList.add("open");
+  }
+  function editEdu(item) {
+    document.getElementById("eduModalTitle").textContent = "Edit Pendidikan";
+    document.getElementById("eduId").value = item.id;
+    document.getElementById("eduInst").value = item.institution;
+    document.getElementById("eduDeg").value = item.degree || "";
+    document.getElementById("eduPeriod").value = item.period;
+    document.getElementById("eduDesc").value = item.description || "";
+    document.getElementById("eduOrder").value = item.sort_order;
+    eduModal.classList.add("open");
+  }
+  function closeEduModal() {
+    eduModal.classList.remove("open");
+  }
+</script>
+{% endblock %}

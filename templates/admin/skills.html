@@ -1,0 +1,108 @@
+{% extends "admin/base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Keahlian{% endblock %}
+{% block page_title %}Kelola Keahlian (Skill){% endblock %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom:20px;">
+  <p style="color:#6e5263; font-weight:600;">Atur daftar keahlian beserta ikon bulat yang muncul di bagian "Skill Saya".</p>
+  <button type="button" class="btn btn-primary" onclick="openSkillModal()">+ Tambah Keahlian</button>
+</div>
+
+<div class="admin-skills-grid">
+  {% for s in skills %}
+  <div class="admin-skill-card">
+    <div class="skill-mini-circle">{{ icon(s.icon, 26) }}</div>
+    <div class="skill-info">
+      <strong>{{ s.name }}</strong>
+      <span>{{ s.level }} &bull; #{{ s.sort_order }}</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <button
+        type="button"
+        class="btn btn-soft btn-sm"
+        onclick='editSkill({{ {"id": s.id, "name": s.name, "icon": s.icon, "level": s.level, "sort_order": s.sort_order} | tojson }})'
+      >Edit</button>
+      <form action="{{ url_for('admin_skill_delete', skill_id=s.id) }}" method="POST" onsubmit="return confirm('Hapus keahlian ini?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button type="submit" class="btn btn-danger btn-sm" style="width:100%;">Hapus</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <div class="card empty-state" style="grid-column:1 / -1;">Belum ada keahlian.</div>
+  {% endfor %}
+</div>
+
+<!-- Modal Tambah / Edit Skill -->
+<div class="modal-backdrop" id="skillModal">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-head">
+      <h3 id="skModalTitle">Tambah Keahlian</h3>
+      <button type="button" class="close-x" onclick="closeSkillModal()">&times;</button>
+    </div>
+    <form method="POST" action="{{ url_for('admin_skill_save') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <input type="hidden" name="id" id="skId" />
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-group">
+          <label class="form-label" for="skName">Nama Keahlian *</label>
+          <input class="form-control" id="skName" name="name" required placeholder="Contoh: Desain Grafis" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="skIcon">Pilih Ikon</label>
+          <select class="form-control" id="skIcon" name="icon">
+            {% for key, label in icon_choices %}
+            <option value="{{ key }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="skLevel">Tingkat Kemahiran</label>
+          <select class="form-control" id="skLevel" name="level">
+            <option value="Pemula">Pemula</option>
+            <option value="Baik">Baik</option>
+            <option value="Menengah">Menengah</option>
+            <option value="Mahir">Mahir</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="skOrder">Urutan Tampil</label>
+          <input type="number" class="form-control" id="skOrder" name="sort_order" value="0" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button type="button" class="btn btn-outline" onclick="closeSkillModal()">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const skModal = document.getElementById("skillModal");
+  function openSkillModal() {
+    document.getElementById("skModalTitle").textContent = "Tambah Keahlian";
+    document.getElementById("skId").value = "";
+    document.getElementById("skName").value = "";
+    document.getElementById("skIcon").value = "sparkles";
+    document.getElementById("skLevel").value = "Baik";
+    document.getElementById("skOrder").value = "0";
+    skModal.classList.add("open");
+  }
+  function editSkill(item) {
+    document.getElementById("skModalTitle").textContent = "Edit Keahlian";
+    document.getElementById("skId").value = item.id;
+    document.getElementById("skName").value = item.name;
+    document.getElementById("skIcon").value = item.icon;
+    document.getElementById("skLevel").value = item.level || "Baik";
+    document.getElementById("skOrder").value = item.sort_order;
+    skModal.classList.add("open");
+  }
+  function closeSkillModal() {
+    skModal.classList.remove("open");
+  }
+</script>
+{% endblock %}

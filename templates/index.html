@@ -1,0 +1,392 @@
+{% from "_icons.html" import icon %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ profile.name }} — Portofolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ========================= Navbar ========================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">
+        <span class="brand-icon">{{ icon('sakura', 34) }}</span>
+        <span class="brand-text">{{ profile.brand_name }}</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda" class="nav-link active" data-section="beranda">Beranda</a></li>
+        <li><a href="#tentang" class="nav-link" data-section="tentang">Tentang</a></li>
+        <li><a href="#portofolio" class="nav-link" data-section="portofolio">Portofolio</a></li>
+        <li><a href="#pendidikan" class="nav-link" data-section="pendidikan">Pendidikan</a></li>
+        <li><a href="#kontak" class="nav-link" data-section="kontak">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="{{ url_for('download_cv') }}" class="btn-pill btn-pill-sm" {% if not profile.cv_file %}target="_blank"{% endif %}>
+          {{ icon('download', 17) }}
+          <span>Download CV</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================= Hero Section ========================= -->
+  <section class="hero" id="beranda">
+    <!-- Layered pastel wave ribbons matching mockup -->
+    <div class="hero-bg-blobs" aria-hidden="true">
+      <svg viewBox="0 0 1440 560" preserveAspectRatio="none">
+        <path d="M0,120 C240,40 420,250 740,140 C1020,40 1210,160 1440,80 L1440,560 L0,560 Z" fill="#ffd9ea" opacity="0.68"/>
+        <path d="M0,250 C220,160 460,360 760,240 C1060,120 1230,260 1440,170 L1440,560 L0,560 Z" fill="#ffc5df" opacity="0.62"/>
+        <path d="M760,0 C930,90 1050,15 1230,100 C1340,150 1395,120 1440,110 L1440,0 Z" fill="#ffffff" opacity="0.45"/>
+        <ellipse cx="1090" cy="310" rx="290" ry="230" fill="#ffabd1" opacity="0.34"/>
+        <ellipse cx="1070" cy="330" rx="205" ry="185" fill="#fff0f7" opacity="0.42"/>
+      </svg>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-greeting-row">
+          <span class="hero-greeting">{{ profile.greeting }}</span>
+          <svg class="hero-burst" viewBox="0 0 42 36" fill="none" aria-hidden="true">
+            <path d="M6 20 L18 8" stroke="#ec5b98" stroke-width="4" stroke-linecap="round"/>
+            <path d="M13 26 L31 18" stroke="#f47cb4" stroke-width="4" stroke-linecap="round"/>
+            <path d="M16 32 L26 30" stroke="#ec5b98" stroke-width="3.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="hero-name-wrap">
+          <h1 class="hero-name">{{ profile.name }}</h1>
+          <svg class="hero-swoosh" viewBox="0 0 480 28" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M8 20 C120 6, 330 4, 468 18" stroke="#f27db2" stroke-width="5.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <p class="hero-tagline">{{ profile.tagline }}</p>
+        <p class="hero-bio">{{ profile.hero_bio }}</p>
+
+        <div class="hero-cta-row">
+          <a href="#portofolio" class="btn-pill">
+            <span>Lihat Portofolio</span>
+            {{ icon('arrow-right', 18) }}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Decorative sparkles & hand-drawn hearts matching mockup -->
+        <svg class="doodle sparkle-twinkle" style="top:18%; left:4%; width:30px;" viewBox="0 0 32 32" fill="#fff" aria-hidden="true">
+          <path d="M16 0l3.2 12.8L32 16l-12.8 3.2L16 32l-3.2-12.8L0 16l12.8-3.2L16 0z"/>
+        </svg>
+        <svg class="doodle sparkle-twinkle sparkle-delay" style="top:54%; left:-6%; width:26px;" viewBox="0 0 32 32" fill="#fff" aria-hidden="true">
+          <path d="M16 0l3.2 12.8L32 16l-12.8 3.2L16 32l-3.2-12.8L0 16l12.8-3.2L16 0z"/>
+        </svg>
+        <svg class="doodle sparkle-twinkle" style="top:38%; right:0%; width:24px;" viewBox="0 0 32 32" fill="#fff" aria-hidden="true">
+          <path d="M16 0l3.2 12.8L32 16l-12.8 3.2L16 32l-3.2-12.8L0 16l12.8-3.2L16 0z"/>
+        </svg>
+        <svg class="doodle" style="top:15%; right:6%; width:32px;" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+          <path d="M6 18 L17 7" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M12 24 L29 17" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M15 30 L24 28" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+        <svg class="doodle" style="top:54%; left:-14%; width:46px;" viewBox="0 0 54 50" fill="none" aria-hidden="true">
+          <path d="M27 44 C10 31 5 18 14 10 C20 5 26 10 27 16 C28 10 34 5 40 10 C49 18 44 31 27 44 Z" stroke="#ed4e92" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 38 C14 29 11 19 17 14" stroke="#f796c0" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <svg class="doodle" style="bottom:8%; left:-22%; width:54px;" viewBox="0 0 58 54" fill="none" aria-hidden="true">
+          <path d="M29 48 C11 34 6 20 15 11 C22 5 28 11 29 17 C30 11 36 5 43 11 C52 20 47 34 29 48 Z" stroke="#ed4e92" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="hero-photo-stage">
+          <img
+            src="{{ asset_url(profile.hero_image) }}"
+            alt="Foto {{ profile.name }}"
+            class="hero-photo"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-wave-bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,44 C260,96 520,10 820,56 C1090,98 1280,22 1440,54 L1440,100 L0,100 Z" fill="#fffafd"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ========================= Tentang Saya ========================= -->
+  <section class="section section-about" id="tentang">
+    <div class="container about-grid reveal">
+      <div>
+        <span class="section-badge">{{ profile.about_badge }}</span>
+        <h2 class="section-title">{{ profile.about_title }}</h2>
+        <p class="about-text">{{ profile.about_bio }}</p>
+
+        <div class="highlights-grid">
+          {% for h in highlights %}
+          <div class="highlight-card">
+            <div class="highlight-icon">{{ icon(h.icon, 36) }}</div>
+            <div class="highlight-label">{{ h.label }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="info-card-wrap">
+        <!-- Sparkle & heart accents around info card -->
+        <svg class="doodle sparkle-twinkle" style="top:18px; left:-34px; width:26px;" viewBox="0 0 32 32" fill="#fbd2e4" aria-hidden="true">
+          <path d="M16 0l3.2 12.8L32 16l-12.8 3.2L16 32l-3.2-12.8L0 16l12.8-3.2L16 0z"/>
+        </svg>
+        <svg class="doodle" style="top:-22px; right:-18px; width:56px;" viewBox="0 0 60 52" fill="none" aria-hidden="true">
+          <path d="M27 45 C10 32 6 19 14 11 C20 5 26 11 27 17 C28 11 34 5 40 11 C48 19 44 32 27 45 Z" stroke="#ed4e92" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M47 18 C52 14 57 18 54 24 C51 28 46 31 46 31" stroke="#ed4e92" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <div class="info-card">
+          <div class="info-list">
+            <div class="info-row">
+              <div class="info-icon">{{ icon('user', 22) }}</div>
+              <div class="info-meta">
+                <span class="info-key">Nama</span>
+                <span class="info-val">{{ profile.name }}</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon">{{ icon('calendar', 22) }}</div>
+              <div class="info-meta">
+                <span class="info-key">Tanggal Lahir</span>
+                <span class="info-val">{{ profile.birth_place_date }}</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon">{{ icon('graduation-cap', 23) }}</div>
+              <div class="info-meta">
+                <span class="info-key">Universitas</span>
+                <span class="info-val">{{ profile.university }}</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon">{{ icon('mail', 21) }}</div>
+              <div class="info-meta">
+                <span class="info-key">Email</span>
+                <a href="mailto:{{ profile.email }}" class="info-val">{{ profile.email }}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= Keahlian / Skill Saya ========================= -->
+  <section class="section section-skills" id="keahlian">
+    <div class="container section-center reveal">
+      <span class="section-badge">Keahlian</span>
+      <h2 class="section-title">Skill Saya</h2>
+
+      <div class="skills-grid">
+        {% for s in skills %}
+        <div class="skill-item">
+          <div class="skill-circle">{{ icon(s.icon, 36) }}</div>
+          <div class="skill-name">{{ s.name }}</div>
+          {% if s.level %}
+          <span class="skill-level">{{ s.level }}</span>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= Portofolio / Karya Terbaik Saya ========================= -->
+  <section class="section section-portfolio" id="portofolio">
+    <div class="container reveal">
+      <div class="section-center">
+        <span class="section-badge">Portofolio</span>
+        <h2 class="section-title">Karya Terbaik Saya</h2>
+      </div>
+
+      <div class="portfolio-grid">
+        {% for p in portfolios %}
+        <article
+          class="portfolio-card"
+          data-title="{{ p.title }}"
+          data-category="{{ p.category }}"
+          data-year="{{ p.year }}"
+          data-description="{{ p.description }}"
+          data-tools="{{ p.tools }}"
+          data-url="{{ p.project_url }}"
+          data-image="{{ asset_url(p.image) }}"
+        >
+          <div class="portfolio-thumb">
+            <img src="{{ asset_url(p.image) }}" alt="{{ p.title }}" loading="lazy" />
+          </div>
+          <div class="portfolio-body">
+            <div>
+              <h3 class="portfolio-title">{{ p.title }}</h3>
+              <p class="portfolio-cat">{{ p.category }}</p>
+            </div>
+            <span class="portfolio-arrow" aria-label="Lihat detail {{ p.title }}">
+              {{ icon('arrow-right', 17) }}
+            </span>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= Pendidikan & Quote ========================= -->
+  <section class="section section-education" id="pendidikan">
+    <div class="container edu-quote-grid reveal">
+      <div>
+        <span class="section-badge">Pendidikan</span>
+        <h2 class="section-title">Riwayat Pendidikan</h2>
+
+        <div class="edu-list">
+          {% for edu in educations %}
+          <div class="edu-item">
+            <div class="edu-icon-box">{{ icon('graduation-cap', 44) }}</div>
+            <div class="edu-divider"></div>
+            <div>
+              <h3 class="edu-institution">{{ edu.institution }}</h3>
+              {% if edu.degree %}
+              <p class="edu-degree">{{ edu.degree }}</p>
+              {% endif %}
+              <p class="edu-period">({{ edu.period }})</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="quote-bubble">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <p class="quote-text">{{ profile.quote }}</p>
+        <svg width="42" height="38" viewBox="0 0 46 42" fill="none" style="flex-shrink:0;" aria-hidden="true">
+          <path d="M23 37 C8 25 4 15 11 8 C16 3 22 8 23 13 C24 8 30 3 35 8 C42 15 38 25 23 37 Z" stroke="#ed4e92" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= Kontak ========================= -->
+  <section class="section section-contact" id="kontak">
+    <div class="container contact-grid reveal">
+      <div>
+        <span class="section-badge">Kontak</span>
+        <h2 class="section-title">Hubungi Saya</h2>
+        <p class="contact-subtitle">{{ profile.contact_subtitle }}</p>
+
+        <div class="socials-row">
+          {% if profile.instagram_url %}
+          <a href="{{ profile.instagram_url }}" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+            {{ icon('instagram', 22) }}
+          </a>
+          {% endif %}
+          {% if profile.whatsapp_url %}
+          <a href="{{ profile.whatsapp_url }}" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp">
+            {{ icon('whatsapp', 22) }}
+          </a>
+          {% endif %}
+          {% if profile.linkedin_url %}
+          <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
+            {{ icon('linkedin', 21) }}
+          </a>
+          {% endif %}
+          {% if profile.email %}
+          <a href="mailto:{{ profile.email }}" class="social-btn" aria-label="Email">
+            {{ icon('mail', 21) }}
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <form action="{{ url_for('contact') }}" method="POST" class="contact-form" id="contactForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <div class="form-row-2">
+          <input type="text" name="name" class="input-pill" placeholder="Nama Anda" required maxlength="100" />
+          <input type="email" name="email" class="input-pill" placeholder="Email Anda" required maxlength="120" />
+        </div>
+        <textarea name="message" class="textarea-box" placeholder="Pesan Anda..." required maxlength="2000"></textarea>
+        <button type="submit" class="btn-pill btn-submit">
+          {{ icon('send', 18) }}
+          <span>Kirim Pesan</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================= Footer ========================= -->
+  <footer class="site-footer">
+    <div class="footer-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,45 C310,120 620,10 980,72 C1210,112 1350,55 1440,36 L1440,120 L0,120 Z" fill="#ffcfe5" opacity="0.65"/>
+        <path d="M0,74 C360,126 700,32 1080,82 C1260,104 1370,74 1440,56 L1440,120 L0,120 Z" fill="#ffbddb" opacity="0.85"/>
+      </svg>
+    </div>
+    <div class="container footer-inner">
+      <p class="footer-copy">{{ profile.footer_text }}</p>
+      <a href="{{ url_for('admin_dashboard') }}" class="footer-admin-link">
+        {{ icon('lock', 14) }}
+        <span>Panel Admin</span>
+      </a>
+    </div>
+    <svg class="doodle" style="bottom:14px; right:32px; width:40px;" viewBox="0 0 46 42" fill="none" aria-hidden="true">
+      <path d="M23 37 C8 25 4 15 11 8 C16 3 22 8 23 13 C24 8 30 3 35 8 C42 15 38 25 23 37 Z" stroke="#ed4e92" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </footer>
+
+  <!-- ========================= Portfolio Modal ========================= -->
+  <div class="modal-backdrop" id="portfolioModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup">&times;</button>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-meta-row">
+          <span class="modal-chip" id="modalCat"></span>
+          <span class="modal-year" id="modalYear"></span>
+        </div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-tools" id="modalToolsWrap">
+          <strong>Tools / Keahlian:</strong> <span id="modalTools"></span>
+        </div>
+        <a href="#" id="modalLink" target="_blank" rel="noopener" class="btn-pill btn-pill-sm" style="display:none;">
+          <span>Lihat Proyek</span>
+          {{ icon('arrow-right', 16) }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Server flash toasts -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="toast-container" id="toastContainer">
+    {% for category, msg in messages %}
+    <div class="toast {{ category }}" data-autohide="true">{{ msg }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

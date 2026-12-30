@@ -1,0 +1,154 @@
+{% extends "admin/base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Portofolio{% endblock %}
+{% block page_title %}Kelola Karya Portofolio{% endblock %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom:20px;">
+  <p style="color:#6e5263; font-weight:600;">Tambah, edit, atau hapus karya yang tampil di bagian "Karya Terbaik Saya".</p>
+  <button type="button" class="btn btn-primary" onclick="openPortfolioModal()">+ Tambah Karya</button>
+</div>
+
+<div class="admin-portfolio-grid">
+  {% for p in items %}
+  <div class="admin-p-card">
+    <div class="admin-p-thumb">
+      <img src="{{ asset_url(p.image) }}" alt="{{ p.title }}" />
+      <span class="admin-p-badge">{{ p.category }}</span>
+    </div>
+    <div class="admin-p-body">
+      <h3 class="admin-p-title">{{ p.title }}</h3>
+      <span style="font-size:0.78rem; color:#937486; font-weight:700;">Tahun {{ p.year }} &bull; Urutan #{{ p.sort_order }}</span>
+      <p class="admin-p-desc">{{ p.description }}</p>
+      <div class="admin-p-actions">
+        <button
+          type="button"
+          class="btn btn-soft btn-sm"
+          style="flex:1;"
+          onclick='editPortfolio({{ {
+            "id": p.id,
+            "title": p.title,
+            "category": p.category,
+            "description": p.description,
+            "tools": p.tools,
+            "year": p.year,
+            "project_url": p.project_url,
+            "sort_order": p.sort_order,
+            "is_featured": p.is_featured,
+            "image_url": asset_url(p.image)
+          } | tojson }})'
+        >Edit</button>
+        <form action="{{ url_for('admin_portfolio_delete', item_id=p.id) }}" method="POST" onsubmit="return confirm('Hapus karya ini?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="card empty-state" style="grid-column:1 / -1;">Belum ada karya portofolio. Klik "+ Tambah Karya" untuk memulai.</div>
+  {% endfor %}
+</div>
+
+<!-- Modal Tambah / Edit Karya -->
+<div class="modal-backdrop" id="portfolioModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="pfModalTitle">Tambah Karya Baru</h3>
+      <button type="button" class="close-x" onclick="closePortfolioModal()">&times;</button>
+    </div>
+    <form method="POST" action="{{ url_for('admin_portfolio_save') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <input type="hidden" name="id" id="pfId" />
+      <div class="form-grid">
+        <div class="form-group full">
+          <div class="preview-box" id="pfPreviewWrap" style="display:none;">
+            <img id="pfPreviewImg" src="" alt="Preview" class="preview-thumb" style="width:110px; height:72px;" />
+            <div class="form-hint">Gambar saat ini. Unggah file baru jika ingin menggantinya.</div>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="pfTitle">Judul Karya *</label>
+          <input class="form-control" id="pfTitle" name="title" required placeholder="Contoh: Desain Poster Edukasi" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pfCategory">Kategori *</label>
+          <input class="form-control" id="pfCategory" name="category" required placeholder="Contoh: Desain Grafis" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pfYear">Tahun</label>
+          <input class="form-control" id="pfYear" name="year" value="2025" />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="pfDesc">Deskripsi Karya</label>
+          <textarea class="form-control" id="pfDesc" name="description" placeholder="Ceritakan proses dan hasil karya ini..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pfTools">Tools / Software</label>
+          <input class="form-control" id="pfTools" name="tools" placeholder="Canva, Figma, Lightroom" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pfOrder">Urutan Tampil</label>
+          <input type="number" class="form-control" id="pfOrder" name="sort_order" value="0" />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="pfUrl">Link Proyek (Opsional)</label>
+          <input class="form-control" id="pfUrl" name="project_url" placeholder="https://..." />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="pfImage">Upload Gambar Thumbnail (PNG/JPG/WebP)</label>
+          <input type="file" class="form-control" id="pfImage" name="image" accept="image/*" />
+        </div>
+        <div class="form-group full">
+          <label style="display:inline-flex; align-items:center; gap:8px; font-weight:700; cursor:pointer;">
+            <input type="checkbox" name="is_featured" id="pfFeatured" value="1" checked /> Tampilkan sebagai karya unggulan
+          </label>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button type="button" class="btn btn-outline" onclick="closePortfolioModal()">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Karya</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const pfModal = document.getElementById("portfolioModal");
+  function openPortfolioModal() {
+    document.getElementById("pfModalTitle").textContent = "Tambah Karya Baru";
+    document.getElementById("pfId").value = "";
+    document.getElementById("pfTitle").value = "";
+    document.getElementById("pfCategory").value = "";
+    document.getElementById("pfYear").value = "2025";
+    document.getElementById("pfDesc").value = "";
+    document.getElementById("pfTools").value = "";
+    document.getElementById("pfOrder").value = "0";
+    document.getElementById("pfUrl").value = "";
+    document.getElementById("pfFeatured").checked = true;
+    document.getElementById("pfImage").value = "";
+    document.getElementById("pfPreviewWrap").style.display = "none";
+    pfModal.classList.add("open");
+  }
+  function editPortfolio(item) {
+    document.getElementById("pfModalTitle").textContent = "Edit Karya";
+    document.getElementById("pfId").value = item.id;
+    document.getElementById("pfTitle").value = item.title;
+    document.getElementById("pfCategory").value = item.category;
+    document.getElementById("pfYear").value = item.year;
+    document.getElementById("pfDesc").value = item.description;
+    document.getElementById("pfTools").value = item.tools || "";
+    document.getElementById("pfOrder").value = item.sort_order;
+    document.getElementById("pfUrl").value = item.project_url || "";
+    document.getElementById("pfFeatured").checked = Boolean(item.is_featured);
+    document.getElementById("pfPreviewImg").src = item.image_url;
+    document.getElementById("pfPreviewWrap").style.display = "flex";
+    pfModal.classList.add("open");
+  }
+  function closePortfolioModal() {
+    pfModal.classList.remove("open");
+  }
+</script>
+{% endblock %}

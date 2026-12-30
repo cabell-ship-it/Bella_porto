@@ -1,0 +1,149 @@
+{% macro icon(name, size=24, cls='') %}
+{% if name == 'sakura' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+  <g transform="translate(18,18)">
+    <path d="M0-15 C4-15 7-11 6-5 C5-2 2-1 0-1 C-2-1 -5-2 -6-5 C-7-11 -4-15 0-15 Z" fill="#f15b9b"/>
+    <path d="M0-15 C4-15 7-11 6-5 C5-2 2-1 0-1 C-2-1 -5-2 -6-5 C-7-11 -4-15 0-15 Z" fill="#f472aa" transform="rotate(72)"/>
+    <path d="M0-15 C4-15 7-11 6-5 C5-2 2-1 0-1 C-2-1 -5-2 -6-5 C-7-11 -4-15 0-15 Z" fill="#ed4e92" transform="rotate(144)"/>
+    <path d="M0-15 C4-15 7-11 6-5 C5-2 2-1 0-1 C-2-1 -5-2 -6-5 C-7-11 -4-15 0-15 Z" fill="#f472aa" transform="rotate(216)"/>
+    <path d="M0-15 C4-15 7-11 6-5 C5-2 2-1 0-1 C-2-1 -5-2 -6-5 C-7-11 -4-15 0-15 Z" fill="#f15b9b" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="3.4" fill="#fff0f6"/>
+    <circle cx="0" cy="0" r="1.8" fill="#d92d7b"/>
+  </g>
+</svg>
+{% elif name == 'star' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 2.2l2.9 6.08 6.7.89-4.9 4.67 1.22 6.66L12 17.28l-5.92 3.22 1.22-6.66-4.9-4.67 6.7-.89L12 2.2z"/>
+</svg>
+{% elif name == 'users' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <circle cx="12" cy="8.2" r="3.3"/>
+  <path d="M6.8 18.2c0-2.6 2.33-4.6 5.2-4.6s5.2 2 5.2 4.6c0 .55-.45 1-1 1H7.8c-.55 0-1-.45-1-1z"/>
+  <circle cx="5.7" cy="10.2" r="2.2" opacity=".82"/>
+  <path d="M2.2 17.6c0-1.9 1.5-3.4 3.5-3.4.5 0 .97.1 1.38.28-.83.85-1.38 1.98-1.48 3.22v.9H3.1c-.5 0-.9-.45-.9-1z" opacity=".82"/>
+  <circle cx="18.3" cy="10.2" r="2.2" opacity=".82"/>
+  <path d="M21.8 17.6c0 .55-.4 1-.9 1h-2.5v-.9c-.1-1.24-.65-2.37-1.48-3.22.41-.18.88-.28 1.38-.28 2 0 3.5 1.5 3.5 3.4z" opacity=".82"/>
+</svg>
+{% elif name == 'trending-up' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 19h16"/>
+  <rect x="5" y="13" width="3" height="6" rx="1" fill="currentColor" stroke="none"/>
+  <rect x="10.5" y="10" width="3" height="9" rx="1" fill="currentColor" stroke="none"/>
+  <rect x="16" y="7" width="3" height="12" rx="1" fill="currentColor" stroke="none"/>
+  <path d="M4.5 10.5l5-4 4 2.5 5.5-5"/>
+  <path d="M15.5 4h3.5v3.5"/>
+</svg>
+{% elif name == 'user' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <circle cx="12" cy="7.5" r="4.2"/>
+  <path d="M4 20c0-3.87 3.58-6.8 8-6.8s8 2.93 8 6.8c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1z"/>
+</svg>
+{% elif name == 'calendar' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="3" y="4.5" width="18" height="16.5" rx="3"/>
+  <path d="M3 9.5h18"/>
+  <path d="M8 2.5v4M16 2.5v4"/>
+  <rect x="7" y="12.5" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/>
+  <rect x="11" y="12.5" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/>
+  <rect x="15" y="12.5" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/>
+  <rect x="7" y="16.2" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/>
+  <rect x="11" y="16.2" width="2.5" height="2.5" rx=".5" fill="currentColor" stroke="none"/>
+</svg>
+{% elif name == 'graduation-cap' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 3.2L1.5 8.6 12 14l8.4-4.32V16h1.8V8.6L12 3.2z"/>
+  <path d="M5.5 11.9v4.1c0 1.9 2.91 3.7 6.5 3.7s6.5-1.8 6.5-3.7v-4.1L12 15.2l-6.5-3.3z"/>
+</svg>
+{% elif name == 'mail' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M3 6.75A2.75 2.75 0 015.75 4h12.5A2.75 2.75 0 0121 6.75v10.5A2.75 2.75 0 0118.25 20H5.75A2.75 2.75 0 013 17.25V6.75zm2.2.35l6.24 4.35a1 1 0 001.12 0L18.8 7.1a.75.75 0 10-.86-1.23L12 10.02 6.06 5.87A.75.75 0 005.2 7.1z"/>
+</svg>
+{% elif name == 'laptop' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="3.5" y="5" width="17" height="11" rx="2"/>
+  <path d="M2 19h20" stroke-width="2.4"/>
+</svg>
+{% elif name == 'palette' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 2.5C6.75 2.5 2.5 6.58 2.5 11.6c0 4.86 3.74 8.65 8.5 8.65h1.2c1.1 0 1.8-.84 1.8-1.78 0-.47-.18-.92-.48-1.25-.29-.33-.47-.75-.47-1.22 0-.97.78-1.75 1.75-1.75H17c2.49 0 4.5-1.95 4.5-4.35 0-4.08-4.25-7.4-9.5-7.4zM7 11.5a1.4 1.4 0 110-2.8 1.4 1.4 0 010 2.8zm3-3.5a1.4 1.4 0 110-2.8 1.4 1.4 0 010 2.8zm4.2 0a1.4 1.4 0 110-2.8 1.4 1.4 0 010 2.8zm3.2 3.2a1.4 1.4 0 110-2.8 1.4 1.4 0 010 2.8z"/>
+</svg>
+{% elif name == 'camera' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M9.1 4.5L7.6 6.5H4.5A2.5 2.5 0 002 9v9a2.5 2.5 0 002.5 2.5h15A2.5 2.5 0 0022 18V9a2.5 2.5 0 00-2.5-2.5h-3.1l-1.5-2H9.1zM12 17a4 4 0 110-8 4 4 0 010 8zm0-2a2 2 0 100-4 2 2 0 000 4z"/>
+</svg>
+{% elif name == 'message' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 3.5c-5.25 0-9.5 3.52-9.5 7.86 0 2.38 1.28 4.5 3.3 5.95l-.85 3.44c-.12.48.37.89.81.67l3.7-1.85c.81.18 1.66.28 2.54.28 5.25 0 9.5-3.52 9.5-7.86S17.25 3.5 12 3.5zM8.2 12.6a1.15 1.15 0 110-2.3 1.15 1.15 0 010 2.3zm3.8 0a1.15 1.15 0 110-2.3 1.15 1.15 0 010 2.3zm3.8 0a1.15 1.15 0 110-2.3 1.15 1.15 0 010 2.3z"/>
+</svg>
+{% elif name == 'lightbulb' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M9 18h6M10 21h4"/>
+  <path d="M12 3a6 6 0 00-4.2 10.28c.82.8 1.2 1.72 1.2 2.72h6c0-1 .38-1.92 1.2-2.72A6 6 0 0012 3z" fill="currentColor" fill-opacity=".22"/>
+  <path d="M12 1v1M3 10H2M22 10h-1M5.6 3.6l.7.7M18.4 3.6l-.7.7"/>
+</svg>
+{% elif name == 'heart' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 20.6l-1.45-1.32C5.4 14.6 2 11.53 2 7.75 2 4.66 4.42 2.25 7.5 2.25c1.74 0 3.41.81 4.5 2.09a5.99 5.99 0 014.5-2.09C19.58 2.25 22 4.66 22 7.75c0 3.78-3.4 6.85-8.55 11.54L12 20.6z"/>
+</svg>
+{% elif name == 'sparkles' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 2l2.1 6.3L20.4 10l-6.3 2.1L12 18.4l-2.1-6.3L3.6 10l6.3-1.7L12 2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/>
+</svg>
+{% elif name == 'book' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+</svg>
+{% elif name == 'award' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="8.5" r="5.5"/>
+  <path d="M8.5 13.5L7 22l5-2.6L17 22l-1.5-8.5"/>
+</svg>
+{% elif name == 'globe' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M3 12h18M12 3a14.5 14.5 0 000 18M12 3a14.5 14.5 0 010 18"/>
+</svg>
+{% elif name == 'pen' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 20h9"/>
+  <path d="M16.5 3.5a2.12 2.12 0 113 3L7 19l-4 1 1-4L16.5 3.5z"/>
+</svg>
+{% elif name == 'download' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+  <path d="M4 19h16"/>
+</svg>
+{% elif name == 'arrow-right' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 12h14m-6-6l6 6-6 6"/>
+</svg>
+{% elif name == 'send' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M21.4 3.2a.9.9 0 00-1-.16L2.8 10.6a.9.9 0 00.06 1.67l6.95 2.4 2.4 6.95a.9.9 0 001.67.06l7.56-17.6a.9.9 0 00-.04-.88zm-10.35 10.1l7.15-6.66-5.22 8.46-1.93-1.8z"/>
+</svg>
+{% elif name == 'instagram' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="3" y="3" width="18" height="18" rx="5"/>
+  <circle cx="12" cy="12" r="4"/>
+  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+</svg>
+{% elif name == 'whatsapp' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 2.4A9.55 9.55 0 003.9 16.9L2.5 21.6l4.85-1.27A9.55 9.55 0 1012 2.4zm0 17.35a7.8 7.8 0 01-3.98-1.09l-.28-.17-2.88.75.77-2.81-.19-.29a7.8 7.8 0 116.56 3.61zm4.27-5.84c-.23-.12-1.38-.68-1.59-.76-.22-.08-.37-.12-.53.12-.15.23-.6.76-.74.91-.14.16-.27.18-.5.06a6.4 6.4 0 01-3.17-2.77c-.24-.41.24-.38.68-1.27.08-.16.04-.29-.02-.41-.06-.12-.53-1.27-.72-1.74-.19-.46-.39-.4-.53-.4h-.45c-.16 0-.41.06-.62.29-.21.23-.82.8-.82 1.95s.84 2.26.96 2.42c.12.16 1.65 2.52 4 3.53 1.49.64 2.07.7 2.81.59.45-.07 1.38-.56 1.57-1.11.2-.54.2-1.01.14-1.11-.06-.1-.22-.16-.45-.27z"/>
+</svg>
+{% elif name == 'linkedin' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.96 1.96 0 100 3.92 1.96 1.96 0 000-3.92zM20.44 13.02c0-3.27-1.74-4.79-4.07-4.79-1.88 0-2.72 1.03-3.19 1.76V8.5H9.8c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.87-1.34 1.32 0 1.85 1 1.85 2.48V19.5h3.42v-6.48z"/>
+</svg>
+{% elif name == 'lock' %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="4" y="11" width="16" height="10" rx="2"/>
+  <path d="M8 11V7a4 4 0 018 0v4"/>
+</svg>
+{% else %}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 2l2.1 6.3L20.4 10l-6.3 2.1L12 18.4l-2.1-6.3L3.6 10l6.3-1.7L12 2z"/>
+</svg>
+{% endif %}
+{% endmacro %}

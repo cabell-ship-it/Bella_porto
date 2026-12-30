@@ -1,0 +1,49 @@
+{% extends "admin/base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Pesan Masuk{% endblock %}
+{% block page_title %}Kotak Pesan Masuk{% endblock %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom:20px;">
+  <p style="color:#6e5263; font-weight:600;">Semua pesan dari formulir "Hubungi Saya" di halaman portofolio.</p>
+  {% if unread_messages_count > 0 %}
+  <form action="{{ url_for('admin_messages_read_all') }}" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <button type="submit" class="btn btn-soft btn-sm">Tandai Semua Sudah Dibaca</button>
+  </form>
+  {% endif %}
+</div>
+
+<div class="msg-list">
+  {% for m in messages %}
+  <div class="msg-card {% if not m.is_read %}unread{% endif %}">
+    <div class="msg-head">
+      <div class="msg-sender">
+        {% if not m.is_read %}<span class="dot-unread"></span>{% endif %}
+        <span>{{ m.sender_name }}</span>
+        <span style="font-family:'Nunito',sans-serif; font-size:0.84rem; color:#cf2473; font-weight:700;">({{ m.sender_email }})</span>
+      </div>
+      <span class="msg-meta">{{ m.created_at }}</span>
+    </div>
+    <p class="msg-body">{{ m.body }}</p>
+    <div class="msg-actions">
+      <a href="mailto:{{ m.sender_email }}?subject=Balasan%20dari%20{{ site_brand | urlencode }}" class="btn btn-primary btn-sm">
+        {{ icon('mail', 15) }} Balas Email
+      </a>
+      <form action="{{ url_for('admin_message_toggle_read', msg_id=m.id) }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button type="submit" class="btn btn-soft btn-sm">
+          {% if m.is_read %}Tandai Belum Dibaca{% else %}Tandai Sudah Dibaca{% endif %}
+        </button>
+      </form>
+      <form action="{{ url_for('admin_message_delete', msg_id=m.id) }}" method="POST" onsubmit="return confirm('Hapus pesan ini?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <div class="card empty-state">Kotak pesan masih kosong. 🌸</div>
+  {% endfor %}
+</div>
+{% endblock %}

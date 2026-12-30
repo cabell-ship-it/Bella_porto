@@ -1,0 +1,155 @@
+{% extends "admin/base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Profil & Beranda{% endblock %}
+{% block page_title %}Profil & Konten Beranda{% endblock %}
+
+{% block content %}
+<form method="POST" action="{{ url_for('admin_profile') }}" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+  <section class="card" style="margin-bottom:20px;">
+    <div class="card-header">
+      <h2 class="card-title">Bagian Hero & Foto Utama</h2>
+    </div>
+    <div class="form-grid">
+      <div class="form-group full">
+        <div class="preview-box">
+          <img src="{{ asset_url(profile.hero_image) }}" alt="Foto Hero" class="preview-thumb" />
+          <div style="flex:1; min-width:0;">
+            <label class="form-label" for="hero_image">Ganti Foto Hero (PNG/JPG/WebP)</label>
+            <input type="file" id="hero_image" name="hero_image" accept="image/*" class="form-control" style="margin-top:6px;" />
+            <p class="form-hint" style="margin-top:4px;">Tips: gunakan foto PNG transparan agar menyatu manis dengan gelombang pink.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="brand_name">Nama Brand (Navbar)</label>
+        <input class="form-control" id="brand_name" name="brand_name" value="{{ profile.brand_name }}" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="greeting">Sapaan Hero</label>
+        <input class="form-control" id="greeting" name="greeting" value="{{ profile.greeting }}" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="name">Nama Lengkap</label>
+        <input class="form-control" id="name" name="name" value="{{ profile.name }}" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="tagline">Tagline</label>
+        <input class="form-control" id="tagline" name="tagline" value="{{ profile.tagline }}" />
+      </div>
+      <div class="form-group full">
+        <label class="form-label" for="hero_bio">Deskripsi Singkat Hero</label>
+        <textarea class="form-control" id="hero_bio" name="hero_bio">{{ profile.hero_bio }}</textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:20px;">
+    <div class="card-header">
+      <h2 class="card-title">Bagian Tentang Saya & Kartu Biodata</h2>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label" for="about_badge">Badge Bagian Tentang</label>
+        <input class="form-control" id="about_badge" name="about_badge" value="{{ profile.about_badge }}" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="about_title">Judul Bagian Tentang</label>
+        <input class="form-control" id="about_title" name="about_title" value="{{ profile.about_title }}" />
+      </div>
+      <div class="form-group full">
+        <label class="form-label" for="about_bio">Paragraf Tentang Saya</label>
+        <textarea class="form-control" id="about_bio" name="about_bio">{{ profile.about_bio }}</textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="birth_place_date">Tempat, Tanggal Lahir</label>
+        <input class="form-control" id="birth_place_date" name="birth_place_date" value="{{ profile.birth_place_date }}" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="university">Universitas</label>
+        <input class="form-control" id="university" name="university" value="{{ profile.university }}" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" type="email" id="email" name="email" value="{{ profile.email }}" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="quote">Kutipan Motivasi (Quote)</label>
+        <input class="form-control" id="quote" name="quote" value="{{ profile.quote }}" />
+      </div>
+    </div>
+
+    <div style="margin-top:20px; padding-top:18px; border-top:1px solid rgba(239,89,157,0.16);">
+      <h3 class="form-label" style="margin-bottom:12px;">3 Kartu Keunggulan (Kreatif, Kolaboratif, dll.)</h3>
+      <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+        {% for h in highlights %}
+        <div style="background:#fff7fb; border:1px solid rgba(239,89,157,0.18); border-radius:16px; padding:14px;">
+          <input type="hidden" name="highlight_id" value="{{ h.id }}" />
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label">Label #{{ loop.index }}</label>
+            <input class="form-control" name="highlight_label" value="{{ h.label }}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ikon</label>
+            <select class="form-control" name="highlight_icon">
+              {% for key, label in icon_choices %}
+              <option value="{{ key }}" {% if h.icon == key %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:20px;">
+    <div class="card-header">
+      <h2 class="card-title">Kontak, Sosial Media, CV & Footer</h2>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label" for="contact_subtitle">Subjudul Kontak</label>
+        <input class="form-control" id="contact_subtitle" name="contact_subtitle" value="{{ profile.contact_subtitle }}" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="instagram_url">Link Instagram</label>
+        <input class="form-control" id="instagram_url" name="instagram_url" value="{{ profile.instagram_url }}" placeholder="https://instagram.com/..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="whatsapp_url">Link WhatsApp</label>
+        <input class="form-control" id="whatsapp_url" name="whatsapp_url" value="{{ profile.whatsapp_url }}" placeholder="https://wa.me/628..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="linkedin_url">Link LinkedIn</label>
+        <input class="form-control" id="linkedin_url" name="linkedin_url" value="{{ profile.linkedin_url }}" placeholder="https://linkedin.com/in/..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cv_file">Upload File CV (PDF / DOC / DOCX)</label>
+        <input type="file" class="form-control" id="cv_file" name="cv_file" accept=".pdf,.doc,.docx" />
+        {% if profile.cv_file %}
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px; font-size:0.84rem;">
+          <a href="{{ url_for('download_cv') }}" style="color:#cf2473; font-weight:700;">CV aktif saat ini (Download)</a>
+          <label style="display:inline-flex; align-items:center; gap:5px; color:#c91d4a; font-weight:700; cursor:pointer;">
+            <input type="checkbox" name="remove_cv" value="1" /> Hapus CV
+          </label>
+        </div>
+        {% else %}
+        <p class="form-hint">Belum ada file diunggah — tombol "Download CV" akan membuka halaman CV siap cetak otomatis.</p>
+        {% endif %}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="footer_text">Teks Footer</label>
+        <input class="form-control" id="footer_text" name="footer_text" value="{{ profile.footer_text }}" />
+      </div>
+    </div>
+  </section>
+
+  <div style="display:flex; justify-content:flex-end; gap:12px;">
+    <a href="{{ url_for('home') }}" target="_blank" class="btn btn-outline">Lihat Hasil</a>
+    <button type="submit" class="btn btn-primary">Simpan Semua Perubahan ✨</button>
+  </div>
+</form>
+{% endblock %}
