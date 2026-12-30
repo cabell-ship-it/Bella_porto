@@ -1,3 +1,6 @@
+Flask
+gunicorn
+Werkzeug
 psycopg[binary]
 vercel-blob
 waitress
